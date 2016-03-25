@@ -39,3 +39,26 @@ number.update(new HashMap<String, String>());
 This request would throw an Exception, as updating a `PhoneNumber` is not allowed through the Twilio API.
 
 In `twilio-java` 7.x, this is not allowed because `PhoneNumberUpdater` is not a class that exists.
+
+## TwiML
+`twilio-java` 7.x has also moved TwiML creation to the builder pattern. 
+
+### Attributes
+It only allows you to set attributes that are supported by the TwiML resource. In the older versions of `twilio-java` you could set any arbitrary attribute on an element whether or not it causes any action. For example, in the old library, this was acceptable:
+```java
+Say say = new Say();
+say.set("foo", "bar");
+```
+
+The builder in `twilio-java` 7.x only supports the attributes that `Say` will accept:
+```java
+public static class Builder {
+    public Builder loop(int loop)
+    public Builder language(Language language)
+    public Builder voice(Voice voice)
+    public Say build()
+}
+```
+
+### Elements
+By using the builder pattern, we can guarantee valid child elements at compile time. Now you will no longer have to deal with potential `TwiMLExceptions` due to adding child elements.
