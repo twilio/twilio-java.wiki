@@ -12,7 +12,7 @@ import com.twilio.sdk.TwilioRestClient;
 
 In `twilio-java` 7.x there is only one Twilio.
 ```java
-import com.twilio.sdk.Twilio;
+import com.twilio.Twilio;
 ```
 
 You can initialize Twilio by using:
@@ -27,7 +27,7 @@ Performing actions with `twilio-java` 7.x has been abstracted into 5 distinct ty
 ### Fetcher
 To get an instance of a resource use a fetcher:
 ```java
-Message message = new MessageFetcher(ACCOUNT_SID, "SM123").execute();
+Message message = Message.fetcher(ACCOUNT_SID, "SM123").fetch();
 
 System.out.println("message sid: " + message.getSid());
 // message sid: SM123
@@ -36,12 +36,12 @@ System.out.println("message sid: " + message.getSid());
 ### Creator
 To make a new instance of a resource, use a creator:
 ```java
-Message message = new MessageCreator(
+Message message = Message.creator(
     ACCOUNT_SID,
     new PhoneNumber("+15558881234"),
     new PhoneNumber("+15558884321"),
     "Hello world!"
-).execute();
+).create();
 
 System.out.println("message body: " + message.getBody());
 // message body: Hello world!
@@ -50,12 +50,12 @@ System.out.println("message body: " + message.getBody());
 ### Updater
 To mutate an instance of a resource, use an updater:
 ```java
-Message message = new MessageCreator(
+Message message = Message.creator(
     ACCOUNT_SID,
     new PhoneNumber("+15558881234"),
     new PhoneNumber("+15558884321"),
     "Hello world!"
-).execute();
+).create();
 
 System.out.println("message sid: " + message.getSid());
 // message sid: SM123
@@ -63,9 +63,9 @@ System.out.println("message sid: " + message.getSid());
 System.out.println("message body: " + message.getBody());
 // message body: Hello world!
 
-Message updatedMessage = new MessageUpdater(ACCOUNT_SID, message.getSid())
+Message updatedMessage = Message.updater(ACCOUNT_SID, message.getSid())
     .setBody("Updated body!")
-    .execute();
+    .update();
 
 System.out.println("message sid: " + message.getSid());
 // message sid: SM123
@@ -78,7 +78,7 @@ System.out.println("message body: " + message.getBody());
 ### Deleter
 To remove an instance of an object, use a deleter:
 ```java
-boolean deleted = new MessageDeleter(ACCOUNT_SID, MESSAGE_SID).execute();
+boolean deleted = Message.deleter(ACCOUNT_SID, MESSAGE_SID).delete();
 
 System.out.println(deleted);
 // true
@@ -87,7 +87,7 @@ System.out.println(deleted);
 ## Listing Resources
 To list resources, use the `Reader` action.
 ```java
-Iterable<Message> messages = new MessageReader(ACCOUNT_SID).execute();
+Iterable<Message> messages = Message.reader(ACCOUNT_SID).read();
 for (Message message : messages) {
    System.out.println("message sid: " + message.getSid());
    // message sid: SMxxx
